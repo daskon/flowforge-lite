@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { LayoutDashboard, ListChecks, Menu, Settings, Workflow, X, Zap } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Overview", icon: LayoutDashboard, active: true },
-  { label: "Workflows", icon: Workflow },
+  { label: "Overview", icon: LayoutDashboard, href: "/" },
+  { label: "Workflows", icon: Workflow, href: "/workflows" },
   { label: "Executions", icon: ListChecks },
   { label: "Settings", icon: Settings },
 ];
 
 export function Sidebar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -55,19 +58,29 @@ export function Sidebar() {
         <nav className="mt-8 flex flex-col gap-1">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
-            return (
-              <button
-                key={item.label}
-                type="button"
-                className={cn(
-                  "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm",
-                  item.active
-                    ? "bg-accent text-accent-foreground"
-                    : "text-muted-foreground hover:bg-accent/50"
-                )}
-              >
+            const isActive = Boolean(item.href) && pathname === item.href;
+            const className = cn(
+              "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm",
+              isActive
+                ? "bg-accent text-accent-foreground"
+                : "text-muted-foreground hover:bg-accent/50"
+            );
+            const content = (
+              <>
                 <Icon className="size-4" />
                 {item.label}
+              </>
+            );
+            if (item.href) {
+              return (
+                <Link key={item.label} href={item.href} className={className}>
+                  {content}
+                </Link>
+              );
+            }
+            return (
+              <button key={item.label} type="button" className={className}>
+                {content}
               </button>
             );
           })}

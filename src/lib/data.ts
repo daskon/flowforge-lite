@@ -3,6 +3,7 @@ export type WorkflowStatus = "active" | "paused" | "error";
 export interface Workflow {
   id: string;
   name: string;
+  description: string;
   status: WorkflowStatus;
   updated: string;
 }
@@ -17,10 +18,34 @@ export interface ActivityItem {
 }
 
 export const workflows: Workflow[] = [
-  { id: "1", name: "Nightly ETL", status: "active", updated: "2h ago" },
-  { id: "2", name: "Data Sync", status: "active", updated: "5h ago" },
-  { id: "3", name: "Report Builder", status: "paused", updated: "1d ago" },
-  { id: "4", name: "Webhook Handler", status: "error", updated: "2d ago" },
+  {
+    id: "1",
+    name: "Nightly ETL",
+    description: "Extract and transform nightly data from the warehouse",
+    status: "active",
+    updated: "2h ago",
+  },
+  {
+    id: "2",
+    name: "Data Sync",
+    description: "Keep the warehouse and app database in sync",
+    status: "active",
+    updated: "5h ago",
+  },
+  {
+    id: "3",
+    name: "Report Builder",
+    description: "Generate daily summary reports",
+    status: "paused",
+    updated: "1d ago",
+  },
+  {
+    id: "4",
+    name: "Webhook Handler",
+    description: "Handle incoming webhook events",
+    status: "error",
+    updated: "2d ago",
+  },
 ];
 
 export const activities: ActivityItem[] = [
